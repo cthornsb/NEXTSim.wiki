@@ -1,5 +1,9 @@
 # Installation
 
+[Cory R. Thornsberry](cthornsb@vols.utk.edu)
+
+Last updated: May 24, 2019
+
 - Required Prerequisites:
 	- [Geant4](https://geant4.web.cern.ch/support/download) version 10.3.3 or later is recommended
 		- Build option `-DGEANT4_BUILD_MULTITHREADED=ON` is required for multithreading support
