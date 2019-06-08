@@ -14,16 +14,22 @@ particle generator class.
 ## Built-In Sources
 
 By default, NEXTSim uses a point-beam source of *1 MeV* neutrons moving along the +X axis.
-By using the command `/nDet/source/type` the user may specify any of the built in particle
-beams. The built-in sources are listed in the table below.
+By using the command 
 
-| Neutron Sources             | Gamma-Ray Sources         | Electron Sources         |
-|-----------------------------|---------------------------|--------------------------|
-| neutron \[energy(MeV)\]     | gamma \[energy(MeV)\]     | electron \[energy(MeV)\] |
-| 252Cf<sup>[1](#252cf)</sup> | laser \[wavelength(nm)\]  | 90Sr                     |
-|                             | 137Cs, 60Co, 133Ba, 241Am |                          |
+```
+/nDet/source/type <name> [energy(MeV)]
+```
 
-<a name="252cf">1</a>: The Californium-252 source uses the neutron energy spectrum of Mannhart
+the user may specify any of the built in particle beams. The built-in sources are listed in the table below.
+
+| Neutron Sources             | Gamma-Ray Sources           | Electron Sources         |
+|-----------------------------|-----------------------------|--------------------------|
+| neutron                     | gamma                       | electron                 |
+| 252Cf<sup>[1](#252cf)</sup> | laser<sup>[2](#laser)</sup> | 90Sr                     |
+|                             | 137Cs, 60Co, 133Ba, 241Am   |                          |
+
+<a name="252cf">1</a>: The Californium-252 source uses the neutron energy spectrum of [Mannhart (pg. 305)](https://inis.iaea.org/search/search.aspx?orig_q=RN:20082947)
+<a name="laser">2</a>: The *energy* argument is expected to be in units of *nm* for the laser type
 
 As an example, if you wanted to define a beam of *2.3 MeV* gamma-rays, you could simply type
 
@@ -73,7 +79,7 @@ sources or energy levels but adding a new energy level using `/nDet/source/addLe
 append the new level to the spectrum. To clear the source manually, use the command
 
 ```
-`/nDet/source/reset`
+/nDet/source/reset
 ```
 
 ## beam-profile Shapes
