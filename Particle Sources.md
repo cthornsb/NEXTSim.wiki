@@ -28,7 +28,7 @@ the user may specify any of the built in particle beams. The built-in sources ar
 | 252Cf<sup>[1](#252cf)</sup> | laser<sup>[2](#laser)</sup> | 90Sr                     |
 |                             | 137Cs, 60Co, 133Ba, 241Am   |                          |
 
-<a name="252cf">1</a>: The Californium-252 source uses the neutron energy spectrum of [Mannhart (pg. 305)](https://inis.iaea.org/search/search.aspx?orig_q=RN:20082947)
+<a name="252cf">1</a>: The Californium-252 source uses the neutron energy spectrum of [Mannhart (pg. 305)](https://inis.iaea.org/search/search.aspx?orig_q=RN:20082947)<br/>
 <a name="laser">2</a>: The *energy* argument is expected to be in units of *nm* for the laser type
 
 As an example, if you wanted to define a beam of *2.3 MeV* gamma-rays, you could simply type

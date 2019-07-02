@@ -42,13 +42,23 @@ ccmake ..
 
 or by passing options to CMake using the command line e.g.
 
-```
+```bash
 cmake -DCMAKE_INSTALL_PREFIX=/path/to/install -DBUILD_TOOLS=ON ..
 ```
 
-and so forth. Once CMake has successfully generated the makefile,
-simply type
+and so forth. In the event that the Geant4 install is not found in the
+system path, you may see an error message similar to 
 
+![CMake Error Message](images/cmakeError.png "CMake Error Message")
+
+In this case you will need point cmake to the install manually using the
+install option `-DGeant4_DIR` e.g.
+
+```bash
+-DGeant4_DIR=/opt/geant4/geant4.10.04.p02/install/lib/Geant4-10.4.2/
+```
+
+Once CMake has successfully generated the makefile, simply type
 
 ```bash
 make install
