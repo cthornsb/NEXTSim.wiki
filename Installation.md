@@ -51,7 +51,7 @@ system path, you may see an error message similar to
 
 ![CMake Error Message](images/cmakeError.png "CMake Error Message")
 
-In this case you will need point cmake to the directory where *Geant4Config.cmake*
+In this case you will need to point cmake to the directory where **Geant4Config.cmake**
 is located on your machine using the install option `-DGeant4_DIR` e.g.
 
 ```bash

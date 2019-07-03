@@ -1,6 +1,6 @@
 # Particle Sources
 
-[Cory R. Thornsberry](cthornsb@vols.utk.edu)
+[Cory R. Thornsberry](https://github.com/cthornsb)
 
 Last updated: June 7, 2019
 
@@ -49,6 +49,23 @@ This would define a beam of gamma-rays with energies from the de-excitation spec
 Cobalt-60. These sources are useful for testing detector response to standard calibration
 sources found in the lab. 
 
+### Cobalt-60 Source
+
+The pre-defined 60Co source is a special type of particle source which supports, what is
+referred to in NEXTSim, as back-to-back particle emission. This means that the *1.17 MeV*
+and *1.33 MeV* gamma-rays from 60Co will be emitted simultaneously from the same point
+with directions which are anti-parallel with respect to one another. This is shown below
+for a simple setup with two detectors.
+
+![NEXTSim 60Co source test](images/twoDetector.png "NEXTSim 60Co source test")
+
+Note that the world origin and source position are indicated by a red circle and that
+both detectors have a valid detection event. A source of this type can be used to test
+the time resolution performance between two detectors as shown in the time difference
+spectrum below.
+
+![NEXTSim 60Co source test time difference](images/twoDetectorTOF.png "NEXTSim 60Co source test time difference")
+
 ## Adding Discrete Energy Levels
 
 Additionally, the user may add their own energy levels to the pre-defined sources or build 
@@ -82,7 +99,7 @@ append the new level to the spectrum. To clear the source manually, use the comm
 /nDet/source/reset
 ```
 
-## beam-profile Shapes
+## Beam-profile Shapes
 
 The default beam shape is a point-beam i.e. an infinitely thin line of particles. To simulate
 a more realistic beam-profile, NEXTSim offers multiple beam-profile shapes including `point

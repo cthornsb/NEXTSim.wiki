@@ -51,7 +51,7 @@ in this example.
 
 ## Interacting with the Output
 
-Running the vandle.mac macro will output a file named *vandle-xxx.root* where
+Running the vandle.mac macro will output a file named **vandle-xxx.root** where
 *xxx* is the run number. Every output tree will have a branch of type
 *nDetEventStructure* which contains basic information about each event in
 the tree. The data structure of this branch is shown in the table below.
