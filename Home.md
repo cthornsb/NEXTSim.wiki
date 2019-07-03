@@ -21,13 +21,13 @@ how to install and use NEXTSim as well topics for more experienced users of Gean
 all NEXTSim classes contain Doxygen documentation for users who wish to modify the source or to extend it 
 with their own classes.
 
-For detailed information on changes to the master branch, see the [changelog](Changelog.md).
+For detailed information on changes to the master branch, see the [changelog](https://github.com/cthornsb/NEXTSim/wiki/Changelog).
 
 ## Getting Started
 
-* How to [install NEXTSim](Installation.md)
-* How to run your [first simulation](Getting Started.md)
-* Modifying the [particle source](Particle Sources.md)
+* How to [install NEXTSim](https://github.com/cthornsb/NEXTSim/wiki/Installation)
+* How to run your [first simulation](https://github.com/cthornsb/NEXTSim/wiki/Getting-Started)
+* Modifying the [particle source](https://github.com/cthornsb/NEXTSim/wiki/Particle-Sources)
 
 ### Examples
 
@@ -35,4 +35,4 @@ For detailed information on changes to the master branch, see the [changelog](Ch
 wiki documentation does not exist for all example macros. More examples will be added to the wiki as they
 become available.
 
-* Simulate a simple rectangular bar detector using [vandle.mac](Example Vandle.md)
+* Simulate a simple rectangular bar detector using [vandle.mac](https://github.com/cthornsb/NEXTSim/wiki/Example-Vandle)
