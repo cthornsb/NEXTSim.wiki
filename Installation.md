@@ -12,6 +12,7 @@ Last updated: May 24, 2019
 	
 - Optional Prerequisites:
 	- [SimpleScan](https://github.com/cthornsb/SimplePixieScan) needed for nextSim output converter
+		- Build option `-DBUILD_SHARED=ON` is required
 
 ```bash
 git clone https://github.com/cthornsb/NEXTSim
