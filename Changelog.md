@@ -2,7 +2,7 @@
 
 [Cory R. Thornsberry](https://github.com/cthornsb)
 
-Last updated: July 3, 2019
+Last updated: July 19, 2019
 
 This changelog is used to keep track of major changes to the NEXTSim master branch
 which will directly affect end users. It should be updated any time a branch is
@@ -10,6 +10,26 @@ merged into the master branch.
 
 The most recent release will appear at the top with each release having a header
 indicating its commit number (or version number in the future) and date.
+
+## July 19, 2019
+
+[e7801b5->435a913](https://github.com/cthornsb/NEXTSim/compare/e7801b5...435a913)
+
+### Added
+
+* Added true (4pi) isotropic sources
+* Added cylindrical detector type
+* Added circular PMTs, grease layers, and diffusers as well as conical light-guides
+* Added example macro to load external GDML models along with an accompanying example STL file
+
+### Removed
+
+* Removed obsolete ROOT macros 
+
+### Bug Fixes
+
+* Fixed dynamic detector assembly volume size for user-added components such as
+  diffusers and light-guides
 
 ## July 3, 2019
 

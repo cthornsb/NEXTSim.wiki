@@ -13,12 +13,12 @@ geometry into your detector setup.
 GDML files may be generated in various ways. A common way to do this is to
 start with an STL file. AutoCad, for example, does not export directly to 
 the GDML format so we'll need another intermediate step to convert an AutoCad
-STL output mesh to a GDML file which NEXTSim can read.
+STL output mesh to a format which NEXTSim can read.
 
 Once you have an STL file you want to convert, you may use *stl2gdml* in order
 to convert it to GDML. To download and compile stl2gdml,
 
-```bash
+```
 git clone https://github.com/cthornsb/stl2gdml
 cd stl2gdml
 make
@@ -32,22 +32,22 @@ path somewhere.
 We need to use *stl2gdml* to convert the STL file. As of the time of the writing of
 this example, the command syntax for stl2gdml is
 
-```bash
+```
 stl2gdml <output> <input> [input2 input3 ...] [options]
 ```
 
 The argument *output* is the filename of the output parent GDML file. Due to the way 
-Geant reads in external GDML files, it is possible to define very complex models with
-many different sub-segments. The parent GDML file may be used to link different sub-segment
+Geant reads in external files, it is possible to define very complex models with
+many different sub-segments. The parent file may be used to link different sub-segment
 files together. For stl2gdml, the sub-segment STL files are defined as *input*, *input2*, 
 *input3*, and so on. For however many input STL files the user sepcifies, stl2gdml will
-convert all files to GDML and will add all of their filenames to the parent GDML file.
+convert all files to GDML and will add all of their filenames to the parent file.
 
 As a simple example, we will convert an example STL file to GDML and import it into
 NEXTSim. First, cd to the install directory of NEXTSim and then run stl2gdml on the
 example file *stl/LightGuide3in.stl* using
 
-```bash
+```
 ~/opt/stl2gdml/exec/stl2gdml.a gdml/LightGuide3in.gdml stl/LightGuide3in.stl --unit in --debug
 ```
 
@@ -63,19 +63,19 @@ length unit has been selected.
 ![Debug output from stl2gdml](images/stl2gdmlOutput.png "Debug output from stl2gdml")
 
 From one input STL file, two GDML files have been generated. The file *stl/LightGuide3in.gdml*
-is the converted GDML file corresponding to the physical geometry from LightGuide3in.stl and the 
-file *gdml/LightGuide3in.gdml* is the parent GDML file which contains the position, rotation, and
+is the converted file corresponding to the physical geometry from LightGuide3in.stl and the 
+file *gdml/LightGuide3in.gdml* is the parent file which contains the position, rotation, and
 physical volumes of all sub-segments (in our case only one sub-segment is defined). 
 
 ## Loading GDML Files Into NEXTSim
 
-The parent GDML file may be moved around, but because of how Geant reads in sequential GDML 
-sub-segments, the file paths in the parent GDML file **must** be defined relative to the 
+The parent GDML file may be moved around, but because of how Geant reads in sequential
+sub-segments, the file paths in the parent file **must** be defined relative to the 
 current directory when NEXTSim is run. So we should run stl2gdml in whatever directory we
 plan to run NEXTSim in. For now, we'll just run it in the the NEXTSim directory because that's
 where we used stl2gdml to convert our STL file.
 
-The simplest way to load a GDML file into NEXTSim is by using the command 
+The simplest way to load a GDML model into NEXTSim is by using the command 
 */nDet/detector/loadGDML* which will place the model at a specified point in 3d space.
 The syntax for *loadGDML* is 
 
@@ -94,7 +94,7 @@ Where descriptions of all parameters are given in the table below
 
 First we open an empty interactive session
 
-```bash
+```
 nextSim -g
 ```
 
@@ -106,7 +106,7 @@ and then load the GDML file we generated in the previous section
 ```
 
 When we input this command, NEXTSim informs us that it has successfully (or unsuccessfully) 
-loaded the input GDML file. 
+loaded the input file. 
 
 ```
 nDetConstruction: Loaded GDML model (name=LightGuide3in_p) with size x=76.2 mm, y=76.2 mm, z=12.7 mm
@@ -115,7 +115,7 @@ nDetConstruction: Loaded GDML model (name=LightGuide3in_p) with size x=76.2 mm, 
 The name of the model assembly is simply the name of the STL file plus *_p* indicating 
 this is the parent volume. The maximum size of the model is shown to be 76.2 mm or 3 
 inches, as expected (since this is a 3 inch light-guide). And finally, we see the 
-loaded GDML model in the NEXTSim setup as shown below.
+loaded model in the NEXTSim setup as shown below.
 
 ![GDML Light-Guide](images/gdmlLoadedModel.png "GDML light-guide loaded from a file")
 
@@ -158,12 +158,12 @@ are shown below.
 ```
 
 The command of interest here is */nDet/detector/loadLightGuide*, which tells NEXTSim
-to load a light-guide from a GDML file and place it on both ends of the detector. This
+to load a light-guide from a file and place it on both ends of the detector. This
 is different than the command */nDet/detector/loadGDML* which we used previously to 
 load the model and place it at an arbitrary point in 3d space. Now simply run the 
 macro in an interactive session
 
-```bash
+```
 nextSim -i mac/gdml.mac -g
 ```
 
@@ -173,7 +173,7 @@ The constructed detector should look like
 
 Note the order of the layers we added using the macro commands. After we add the
 rectangular detector, we add a *5 mm* diffuser layer and then we add the light-guide
-from the GDML file. The layers are added in the order which we define them in the
+from the file. The layers are added in the order which we define them in the
 macro and a PMT is always affixed to the ends of the detector.
 
 If we now simulate some events, we can see how the layers we added affect the
