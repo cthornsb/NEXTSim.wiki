@@ -2,7 +2,7 @@
 
 [Cory R. Thornsberry](https://github.com/cthornsb)
 
-Last updated: July 19, 2019
+Last updated: August 9, 2019
 
 This changelog is used to keep track of major changes to the NEXTSim master branch
 which will directly affect end users. It should be updated any time a branch is
@@ -10,6 +10,25 @@ merged into the master branch.
 
 The most recent release will appear at the top with each release having a header
 indicating its commit number (or version number in the future) and date.
+
+## August 9, 2019
+
+[435a913->da7f293](https://github.com/cthornsb/NEXTSim/compare/435a913...da7f293)
+
+### Added
+
+* Gaussian type single-photon-response `/nDet/output/trace/setFunction 2`
+* Particle source with gaussian energy distribution `/nDet/source/setGaussianEnergy <E> <dE>`
+* Command for printing status message to stdout `/nDet/output/message <text>`
+* Commands to set segmented detector segment width/height `/nDet/detector/setSegmentWidth[Height] <size>`
+* Command which prints parameters for all defined detectors `/nDet/detector/printAll`
+* Command to set trapezoid angle for elliptical detectors `/nDet/detector/setTrapezoidAngle <angle>`
+* Doxygen documentation for user action headers
+
+### Bug Fixes
+
+* Removed all ROOT classes from spectralResponse class in order to fix segmentation
+  faults related to TGraph and TF1 objects
 
 ## July 19, 2019
 
