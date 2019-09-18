@@ -91,30 +91,41 @@ the detector without scattering. This means that you will not see the flash
 of optical photons at the center of the detector, but if you see the green
 neutron track everything is working as it should.
 
-You may run as many single events as you wish, but eventually you will want
-to simulate a batch of events all at once. To do this, type
+Using this method, you may run as many single events as you wish. Once you 
+close the GUI window, you will notice that a root file has been generated.
+By default, its filename will contain the date and time e.g.
 
 ```
+nDetMasterOutputFile: File run_000_14:34:09_Wed_Sep_18_2019.root opened.
+```
+
+The GUI is good for testing new detector setups on an event-by-event basis
+but the constant **drawing of particle tracks will slow the program considerably**.
+Instead of running an interactive session, we may copy the above commands into
+an ascii file in order to simulate a batch of events all at once.
+
+We make a macro file named *ourFirstMacro.mac* with the following contents
+
+```
+#ourFirstMacro.mac
+/nDet/detector/setPosition 50 0 0 cm
+/nDet/detector/addGeometry rectangle
+/nDet/detector/update
 /run/beamOn 100
 ```
 
-The `beamOn` command will generate the specified number of events. Once you
-close the GUI window, you will notice that a root file has been generated.
-By default, it will have the time and date as its filename.
-
-The GUI is good for testing new detector setups on an event-by-event basis
-but the constant drawing of particle tracks will slow the program considerably.
-Instead of running an interactive session, we may copy the above commands into
-an ascii file.
-
-Now insead of starting with the `-g` flag, we start with `-i` indicating
-that we want the program to read from an input macro e.g.
+Where I have added the `beamOn` command, which will generate the specified 
+number of events. Now insead of starting with the `-g` flag, we start with 
+`-i` indicating that we want the program to read from an input macro e.g.
 
 ```bash
 nextSim -i ourFirstMacro.mac
 ```
 
-Note that any interactive commands may also be used in a macro file. This
+**NOTE:** The interactive GUI may also be used with input macros. We simply
+omit the `-g` flag here because we are running many events at once. 
+
+Any interactive command may be used in macro files. This
 makes it much easier to simulate more complicated setups. Instead of a GUI
 window, all output is piped through stdout. But the simulation running
 behind the scenes is exactly the same as with the GUI session.
