@@ -23,8 +23,9 @@ These options are summarized in the table below.
 | --gui             | -g |            | Run interactive GUI session
 | --tree            | -t | treename   | Set the output TTree name (default="data")
 | --yield           | -Y | multiplier | Specify the light yield multiplier to use when producing photons (default=1)
-| --verbose         | -V |            | Toggle verbose output mode
+| --verbose         | -v |            | Toggle verbose output mode
 | --delay           | -D | seconds    | Set the time delay between successive event counter updates (default=10)
+| --version         | -V |            | Print the version (current commit) number
 | --mt-thread-limit | -n | threads    | Set the number of threads to use (uses all threads for n <= 0)
 | --mt-max-threads  | -T |            | Print the maximum number of threads and exit
 
