@@ -2,7 +2,7 @@
 
 [Cory R. Thornsberry](https://github.com/cthornsb)
 
-Last updated: August 24, 2019
+Last updated: October  6, 2019
 
 This changelog is used to keep track of major changes to the NEXTSim master branch
 which will directly affect end users. It should be updated any time a branch is
@@ -11,15 +11,32 @@ merged into the master branch.
 The most recent release will appear at the top with each release having a header
 indicating its commit number (or version number in the future) and date.
 
+## Versions
+
 | Version                       | Date                   | Source Code |
 |-------------------------------|------------------------|-------------|
-| [1.09.24.19](#commit_ab15bfc) | Aug 24, 2019 (current) | [ab15bfc](https://github.com/cthornsb/NEXTSim/tree/ab15bfcc52411bb43830b66885231bf2bb5e9592)
+| [1.10.06.19](#commit_dba6e03) | Oct 06, 2019 (current) | [dba6e03](https://github.com/cthornsb/NEXTSim/tree/dba6e03623ee4f7f346c0faa2430792e1e943df6)
+| [1.09.24.19](#commit_ab15bfc) | Sep 24, 2019           | [ab15bfc](https://github.com/cthornsb/NEXTSim/tree/ab15bfcc52411bb43830b66885231bf2bb5e9592)
 | [1.08.09.19](#commit_da7f293) | Aug 09, 2019           | [da7f293](https://github.com/cthornsb/NEXTSim/tree/da7f293c6b7142c6356061f002de6632a61df5e5)
 | [1.07.19.19](#commit_435a913) | Jul 19, 2019           | [435a913](https://github.com/cthornsb/NEXTSim/tree/435a9134dda6f4c24acdfe8ce9c6bf82b1dea516)
 | [1.07.03.19](#commit_e7801b5) | Jul 03, 2019           | [e7801b5](https://github.com/cthornsb/NEXTSim/tree/e7801b527f23bc417b59eb8e4f67758684e07506)
 | [1.07.01.19](#commit_ead45d5) | Jul 01, 2019           | [ead45d5](https://github.com/cthornsb/NEXTSim/tree/ead45d5ee1ba997eeec23919be3f5ed9d3535366)
 
-## <a name="commit_ab15bfc"></a>August 9, 2019
+## <a name="commit_dba6e03"></a>October 06, 2019
+
+[ab15bfc->dba6e03](https://github.com/cthornsb/NEXTSim/compare/ab15bfc...dba6e03)
+
+### Added
+
+* Added nDetDetectorTypes namespace which contains all detector geometry builders
+* Added changelog.sh shell script which may be used to easily generate new entries for this changelog
+
+### Changed
+
+* Detector geometry builders now inherit from nDetDetector class, making it easier for users to add their
+  own custom detector geometry
+
+## <a name="commit_ab15bfc"></a>September 24, 2019
 
 [da7f293->ab15bfc](https://github.com/cthornsb/NEXTSim/compare/da7f293...ab15bfc)
 
