@@ -36,6 +36,7 @@ wiki documentation does not exist for all example macros. More examples will be 
 become available.
 
 * Simulate a simple rectangular bar detector using [vandle.mac](https://github.com/cthornsb/NEXTSim/wiki/Example-Vandle)
+* Add a [custom detector geometry type](https://github.com/cthornsb/NEXTSim/wiki/Adding-New-Detectors)
 
 ## Contributing to this wiki
 
